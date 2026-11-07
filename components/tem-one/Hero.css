@@ -30,6 +30,10 @@
   pointer-events: none;
 }
 
+.hero-copy-mobile {
+  display: none;
+}
+
 .hero-copy-kicker,
 .hero-copy-title,
 .hero-copy-meta,
@@ -109,8 +113,7 @@
   }
 }
 
-/* Keep the existing SVG composition, but increase copy size where the full
-   viewBox would otherwise make the text unreadably small on narrow screens. */
+/* Keep the hero copy readable without clipping it to SVG coordinates on mobile. */
 @media (max-width: 1919px) {
   .hero-section {
     padding-top: clamp(0px, calc(268.8px - 14vw), 4.75rem);
@@ -118,27 +121,61 @@
 }
 
 @media (max-width: 479px) {
-  .hero-copy-kicker {
-    font-size: 28px;
-    letter-spacing: 2px;
+  .hero-reveal {
+    position: relative;
   }
 
-  .hero-copy-title {
-    font-size: 50px;
+  .hero-copy {
+    display: none;
+  }
+
+  .hero-copy-mobile {
+    position: absolute;
+    z-index: 1;
+    top: clamp(0.75rem, 4vw, 1.125rem);
+    right: clamp(0.875rem, 4vw, 1.125rem);
+    left: clamp(0.875rem, 4vw, 1.125rem);
+    display: grid;
+    gap: 2px;
+    color: var(--surface);
+    pointer-events: none;
+  }
+
+  .hero-copy-mobile-kicker,
+  .hero-copy-mobile-title,
+  .hero-copy-mobile-meta,
+  .hero-copy-mobile-description {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  }
+
+  .hero-copy-mobile-kicker {
+    font-size: clamp(10px, 3.2vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+
+  .hero-copy-mobile-title {
+    font-size: clamp(17px, 5.6vw, 21px);
+    font-weight: 800;
     letter-spacing: 0;
+    line-height: 1.04;
   }
 
-  .hero-copy-rule {
-    stroke-width: 7;
+  .hero-copy-mobile-meta {
+    color: #ffccd1;
+    font-size: clamp(10px, 3vw, 11px);
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.1;
   }
 
-  .hero-copy-meta {
-    font-size: 24px;
-    letter-spacing: 1px;
-  }
-
-  .hero-copy-description {
-    font-size: 24px;
+  .hero-copy-mobile-description {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(10px, 3vw, 11px);
+    font-weight: 500;
+    line-height: 1.15;
   }
 }
 

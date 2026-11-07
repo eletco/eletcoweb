@@ -5,7 +5,10 @@
 
 import "./page.css";
 import { WireframeHeader } from "@/components/tem-one/Header";
-import { WireframeHero } from "@/components/tem-one/Hero";
+import {
+  WireframeHero,
+  WireframeHeroMobileCopy,
+} from "@/components/tem-one/Hero";
 import { AboutSection } from "@/components/tem-one/About";
 import { ProductsSection } from "@/components/tem-one/Products";
 import { ServicesSection } from "@/components/tem-one/Services";
@@ -32,6 +35,7 @@ export default function HomePage() {
             duration="slow"
           >
             <WireframeHero />
+            <WireframeHeroMobileCopy />
           </ScrollReveal>
         </section>
 

@@ -109,3 +109,23 @@ export function WireframeHero() {
     </svg>
   );
 }
+
+export function WireframeHeroMobileCopy() {
+  return (
+    <div className="hero-copy-mobile">
+      <p className="hero-copy-mobile-kicker">POWERING YOUR WORLD</p>
+      <h1 className="hero-copy-mobile-title">
+        ELETCO ELECTRICAL
+        <br />
+        SWITCHGEAR TRADING LLC
+      </h1>
+      <p className="hero-copy-mobile-meta">
+        QUALITY <span aria-hidden="true">|</span> RELIABILITY{" "}
+        <span aria-hidden="true">|</span> SOLUTIONS
+      </p>
+      <p className="hero-copy-mobile-description">
+        Electrical and industrial solutions across the UAE
+      </p>
+    </div>
+  );
+}
