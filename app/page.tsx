@@ -5,10 +5,8 @@
 
 import "./page.css";
 import { WireframeHeader } from "@/components/tem-one/Header";
-import {
-  WireframeHero,
-  WireframeHeroMobileCopy,
-} from "@/components/tem-one/Hero";
+import { HeroCarousel } from "@/components/tem-one/Hero";
+import { BrandMarquee } from "@/components/tem-one/BrandMarquee";
 import { AboutSection } from "@/components/tem-one/About";
 import { ProductsSection } from "@/components/tem-one/Products";
 import { ServicesSection } from "@/components/tem-one/Services";
@@ -16,7 +14,6 @@ import { WhyChooseUsSection } from "@/components/tem-one/WhyChooseUs";
 import { ContactSection } from "@/components/tem-one/Contact";
 import { Footer } from "@/components/tem-one/Footer";
 import { TopButton } from "@/components/tem-one/shared";
-import { ScrollReveal } from "@/components/tem-one/ScrollReveal";
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
@@ -28,19 +25,11 @@ export default function HomePage() {
       <div className="main-wrapper">
         <WireframeHeader />
 
-        <section id="hero" className="hero-section">
-          <ScrollReveal
-            className="hero-reveal"
-            variant="fade-down"
-            duration="slow"
-          >
-            <WireframeHero />
-            <WireframeHeroMobileCopy />
-          </ScrollReveal>
-        </section>
+        <HeroCarousel />
 
         <AboutSection />
         <ProductsSection />
+        <BrandMarquee />
         <ServicesSection />
         <WhyChooseUsSection />
         <ContactSection />
