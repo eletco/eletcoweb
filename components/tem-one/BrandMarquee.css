@@ -51,7 +51,7 @@
 .brand-track {
   display: flex;
   width: max-content;
-  animation: brand-marquee 34s linear infinite;
+  animation: brand-marquee 58s linear infinite;
   will-change: transform;
 }
 
@@ -81,39 +81,117 @@
 }
 
 .brand-mark--schneider {
-  flex-direction: column;
-  align-items: flex-start;
   color: #2f5f45;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.96;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
 }
 
-.brand-mark--schneider small {
-  margin-top: 0.18rem;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
+.brand-mark--eaton {
+  color: #005eb8;
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+}
+
+.brand-mark--pce {
+  color: #164b80;
+  font-size: 2.15rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.brand-mark--andeli {
+  color: #dc3b2d;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+}
+
+.brand-mark--gewiss {
+  color: #0054a6;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.035em;
 }
 
 .brand-mark--hager {
-  color: #202c37;
+  color: #ed7d22;
   font-size: 2.15rem;
   font-weight: 700;
   letter-spacing: -0.08em;
 }
 
-.brand-mark--frater {
-  color: #214f7d;
-  font-size: 1.75rem;
-  font-style: italic;
+.brand-mark--legrand {
+  color: #d4202f;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.075em;
+}
+
+.brand-mark--chint {
+  color: #1267a8;
+  font-size: 1.9rem;
   font-weight: 900;
+  letter-spacing: 0.015em;
+}
+
+.brand-mark--rr {
+  color: #ec3d2d;
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: -0.12em;
+}
+
+.brand-mark--rr::after {
+  content: " ELECTRIC";
+  margin: 0.75rem 0 0 0.4rem;
+  color: #555e64;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brand-mark--great-white {
+  color: #1e333a;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.brand-mark--great-white::before {
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.5rem;
+  border-radius: 50% 50% 50% 0;
+  background: #00a9a1;
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.brand-mark--socomec {
+  color: #dd1d31;
+  font-size: 1.55rem;
+  font-weight: 800;
   letter-spacing: 0.04em;
 }
 
-.brand-marquee:hover .brand-track {
-  animation-play-state: paused;
+.brand-mark--cs {
+  color: #18578c;
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: -0.1em;
+}
+
+.brand-mark--cs::after {
+  content: " electric";
+  margin: 0.9rem 0 0 0.35rem;
+  color: #e97828;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 @keyframes brand-marquee {
@@ -141,12 +219,32 @@
     font-size: 1rem;
   }
 
+  .brand-mark--eaton {
+    font-size: 1.6rem;
+  }
+
+  .brand-mark--pce,
+  .brand-mark--rr {
+    font-size: 1.9rem;
+  }
+
+  .brand-mark--andeli,
+  .brand-mark--gewiss,
+  .brand-mark--socomec {
+    font-size: 1.35rem;
+  }
+
   .brand-mark--hager {
     font-size: 1.85rem;
   }
 
-  .brand-mark--frater {
-    font-size: 1.5rem;
+  .brand-mark--legrand,
+  .brand-mark--cs {
+    font-size: 1.7rem;
+  }
+
+  .brand-mark--great-white {
+    font-size: 0.9rem;
   }
 }
 

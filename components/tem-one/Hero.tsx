@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import "./Hero.css";
 
 const heroSlides = [
@@ -21,12 +26,12 @@ const heroSlides = [
 
 export function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPausedByUser, setIsPausedByUser] = useState(false);
   const [isPointerInside, setIsPointerInside] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const pointerStartX = useRef<number | null>(null);
 
-  const isPaused = isPausedByUser || isPointerInside || isFocused;
+  const isPaused = isPointerInside || isFocused;
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
@@ -51,8 +56,22 @@ export function HeroCarousel() {
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion]);
 
-  const showSlide = (index: number) => {
-    setActiveSlide((index + heroSlides.length) % heroSlides.length);
+  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointerStartX.current = event.clientX;
+  };
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLElement>) => {
+    const startX = pointerStartX.current;
+    pointerStartX.current = null;
+    if (startX === null) return;
+
+    const distance = event.clientX - startX;
+    if (Math.abs(distance) < 48) return;
+
+    setActiveSlide((current) =>
+      (current + (distance < 0 ? 1 : heroSlides.length - 1)) % heroSlides.length,
+    );
   };
 
   return (
@@ -63,6 +82,11 @@ export function HeroCarousel() {
       aria-roledescription="carousel"
       onMouseEnter={() => setIsPointerInside(true)}
       onMouseLeave={() => setIsPointerInside(false)}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        pointerStartX.current = null;
+      }}
       onFocusCapture={() => setIsFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -113,56 +137,17 @@ export function HeroCarousel() {
         </p>
       </div>
 
-      <div className="hero-controls" aria-label="Hero slideshow controls">
-        <button
-          className="hero-control-button"
-          type="button"
-          aria-label="Previous image"
-          onClick={() => showSlide(activeSlide - 1)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="hero-dots" aria-label="Choose a slide">
-          {heroSlides.map((slide, index) => (
-            <button
-              className={`hero-dot${activeSlide === index ? " is-active" : ""}`}
-              key={slide.src}
-              type="button"
-              aria-label={`Show image ${index + 1}`}
-              aria-pressed={activeSlide === index}
-              onClick={() => showSlide(index)}
-            />
-          ))}
-        </div>
-        <button
-          className="hero-control-button"
-          type="button"
-          aria-label="Next image"
-          onClick={() => showSlide(activeSlide + 1)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </button>
-        <button
-          className="hero-control-button hero-pause-button"
-          type="button"
-          aria-label={isPausedByUser ? "Play slideshow" : "Pause slideshow"}
-          aria-pressed={isPausedByUser}
-          onClick={() => setIsPausedByUser((paused) => !paused)}
-        >
-          {isPausedByUser ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m8 5 11 7-11 7z" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 5v14M15 5v14" />
-            </svg>
-          )}
-        </button>
+      <div className="hero-dots" role="group" aria-label="Choose a slide">
+        {heroSlides.map((slide, index) => (
+          <button
+            className={`hero-dot${activeSlide === index ? " is-active" : ""}`}
+            key={slide.src}
+            type="button"
+            aria-label={`Show image ${index + 1}`}
+            aria-pressed={activeSlide === index}
+            onClick={() => setActiveSlide(index)}
+          />
+        ))}
       </div>
     </section>
   );
