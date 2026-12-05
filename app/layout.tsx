@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Malayalam } from "next/font/google";
+import { FloatingContact } from "@/components/tem-one/FloatingContact";
 import "./globals.css";
 
 const malayalam = Noto_Sans_Malayalam({
@@ -35,7 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <FloatingContact />
+      </body>
     </html>
   );
 }

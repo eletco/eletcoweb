@@ -26,12 +26,8 @@ const heroSlides = [
 
 export function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPointerInside, setIsPointerInside] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const pointerStartX = useRef<number | null>(null);
-
-  const isPaused = isPointerInside || isFocused;
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
@@ -47,14 +43,14 @@ export function HeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 6000);
+    }, 3000);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -80,18 +76,10 @@ export function HeroCarousel() {
       className="hero-section"
       aria-label="ELETCO electrical solutions"
       aria-roledescription="carousel"
-      onMouseEnter={() => setIsPointerInside(true)}
-      onMouseLeave={() => setIsPointerInside(false)}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={() => {
         pointerStartX.current = null;
-      }}
-      onFocusCapture={() => setIsFocused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setIsFocused(false);
-        }
       }}
     >
       <div className="hero-slides-viewport" aria-live="off">
