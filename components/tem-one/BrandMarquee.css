@@ -144,15 +144,6 @@
   letter-spacing: -0.12em;
 }
 
-.brand-mark--rr::after {
-  content: " ELECTRIC";
-  margin: 0.75rem 0 0 0.4rem;
-  color: #555e64;
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
 .brand-mark--great-white {
   color: #1e333a;
   font-size: 1.1rem;
@@ -183,15 +174,6 @@
   font-size: 2.1rem;
   font-weight: 900;
   letter-spacing: -0.1em;
-}
-
-.brand-mark--cs::after {
-  content: " electric";
-  margin: 0.9rem 0 0 0.35rem;
-  color: #e97828;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0;
 }
 
 @keyframes brand-marquee {
