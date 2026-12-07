@@ -69,111 +69,14 @@
   min-height: 3.5rem;
   align-items: center;
   justify-content: center;
-  color: var(--ink);
-  white-space: nowrap;
 }
 
-.brand-mark--abb {
-  color: #e60000;
-  font-size: 2.6rem;
-  font-weight: 900;
-  letter-spacing: -0.12em;
-}
-
-.brand-mark--schneider {
-  color: #2f5f45;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  text-transform: uppercase;
-}
-
-.brand-mark--eaton {
-  color: #005eb8;
-  font-size: 1.85rem;
-  font-weight: 900;
-  letter-spacing: -0.06em;
-}
-
-.brand-mark--pce {
-  color: #164b80;
-  font-size: 2.15rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.brand-mark--andeli {
-  color: #dc3b2d;
-  font-size: 1.65rem;
-  font-weight: 900;
-  letter-spacing: 0.015em;
-}
-
-.brand-mark--gewiss {
-  color: #0054a6;
-  font-size: 1.6rem;
-  font-weight: 900;
-  letter-spacing: 0.035em;
-}
-
-.brand-mark--hager {
-  color: #ed7d22;
-  font-size: 2.15rem;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-}
-
-.brand-mark--legrand {
-  color: #d4202f;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.075em;
-}
-
-.brand-mark--chint {
-  color: #1267a8;
-  font-size: 1.9rem;
-  font-weight: 900;
-  letter-spacing: 0.015em;
-}
-
-.brand-mark--rr {
-  color: #ec3d2d;
-  font-size: 2.25rem;
-  font-weight: 900;
-  letter-spacing: -0.12em;
-}
-
-.brand-mark--great-white {
-  color: #1e333a;
-  font-size: 1.1rem;
-  font-weight: 900;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
-.brand-mark--great-white::before {
-  width: 0.65rem;
-  height: 0.65rem;
-  margin-right: 0.5rem;
-  border-radius: 50% 50% 50% 0;
-  background: #00a9a1;
-  content: "";
-  transform: rotate(-45deg);
-}
-
-.brand-mark--socomec {
-  color: #dd1d31;
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.brand-mark--cs {
-  color: #18578c;
-  font-size: 2.1rem;
-  font-weight: 900;
-  letter-spacing: -0.1em;
+.brand-logo {
+  width: auto;
+  max-width: 11rem;
+  height: auto;
+  max-height: 3.5rem;
+  object-fit: contain;
 }
 
 @keyframes brand-marquee {
@@ -193,40 +96,9 @@
     min-height: 3rem;
   }
 
-  .brand-mark--abb {
-    font-size: 2.2rem;
-  }
-
-  .brand-mark--schneider {
-    font-size: 1rem;
-  }
-
-  .brand-mark--eaton {
-    font-size: 1.6rem;
-  }
-
-  .brand-mark--pce,
-  .brand-mark--rr {
-    font-size: 1.9rem;
-  }
-
-  .brand-mark--andeli,
-  .brand-mark--gewiss,
-  .brand-mark--socomec {
-    font-size: 1.35rem;
-  }
-
-  .brand-mark--hager {
-    font-size: 1.85rem;
-  }
-
-  .brand-mark--legrand,
-  .brand-mark--cs {
-    font-size: 1.7rem;
-  }
-
-  .brand-mark--great-white {
-    font-size: 0.9rem;
+  .brand-logo {
+    max-width: 9rem;
+    max-height: 3rem;
   }
 }
 

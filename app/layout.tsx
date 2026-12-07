@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Malayalam } from "next/font/google";
 import { FloatingContact } from "@/components/tem-one/FloatingContact";
 import "./globals.css";
-
-const malayalam = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "600", "700"],
-  variable: "--font-malayalam",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "ELETCO Electrical Switchgear Trading LLC",
@@ -23,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full antialiased ${malayalam.variable}`}>
+    <html lang="en" className="h-full antialiased">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -33,6 +25,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

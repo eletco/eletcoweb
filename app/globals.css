@@ -75,7 +75,7 @@ html {
 
 /* Base Utility Classes */
 .font-malayalam {
-  font-family: var(--font-malayalam), "Noto Sans Malayalam", sans-serif;
+  font-family: "Noto Sans Malayalam", sans-serif;
 }
 
 ::selection {
