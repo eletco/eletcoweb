@@ -5,7 +5,7 @@ const brands = [
   { name: "ABB", logo: "/assets/brand-logos/abb.svg" },
   {
     name: "Schneider Electric",
-    logo: "/assets/brand-logos/schneider-electric.svg",
+    logo: "/assets/brand-logos/schneider-electric-banner.png",
   },
   { name: "EATON", logo: "/assets/brand-logos/eaton.svg" },
   { name: "PCE", logo: "/assets/brand-logos/pce.svg" },
