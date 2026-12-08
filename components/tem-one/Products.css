@@ -35,178 +35,50 @@
 }
 
 .products-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4rem;
-  align-items: center;
+  display: block;
 }
 
-@media (min-width: 992px) {
-  .products-layout {
-    grid-template-columns: 1fr 1.2fr;
-    gap: 6rem;
-  }
-}
-
-/* 3D Camera Lens Exploded Animation */
-.lens-scene {
-  width: 100%;
-  height: 400px;
-  perspective: 1200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.lens-assembly {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  transform-style: preserve-3d;
-  /* Rotate to look at it from an angle */
-  transform: rotateY(-60deg) rotateX(10deg);
-  transition: transform 1s ease-in-out;
-  cursor: pointer;
-  animation: float-assembly 6s infinite ease-in-out alternate;
-}
-
-.lens-assembly:hover {
-  /* Slightly adjust rotation on hover */
-  transform: rotateY(-50deg) rotateX(5deg);
-}
-
-@keyframes float-assembly {
-  0% {
-    transform: rotateY(-60deg) rotateX(10deg) translateY(-10px);
-  }
-
-  100% {
-    transform: rotateY(-55deg) rotateX(12deg) translateY(10px);
-  }
-}
-
-.lens-element {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Glass material styling */
-.glass-disk {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  box-shadow:
-    inset 0 0 20px rgba(255, 255, 255, 0.5),
-    0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.glass-tint-blue {
-  background: rgba(226, 27, 45, 0.15);
-  border-color: rgba(226, 27, 45, 0.6);
-  box-shadow: inset 0 0 30px rgba(226, 27, 45, 0.3);
-}
-
-.glass-tint-purple {
-  background: rgba(17, 24, 32, 0.15);
-  border-color: rgba(17, 24, 32, 0.6);
-  box-shadow: inset 0 0 30px rgba(17, 24, 32, 0.3);
-}
-
-.glass-body {
-  background: #111820;
-  border: 4px solid #303943;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-/* Initial folded state (close together) */
-.lens-1 {
-  transform: translateZ(20px);
-}
-
-.lens-2 {
-  transform: translateZ(40px) scale(0.9);
-}
-
-.lens-3 {
-  transform: translateZ(60px) scale(0.8);
-}
-
-.lens-4 {
-  transform: translateZ(80px) scale(0.7);
-}
-
-.lens-5 {
-  transform: translateZ(100px) scale(0.6);
-}
-
-/* Exploded state on hover */
-.lens-assembly:hover .lens-1 {
-  transform: translateZ(50px);
-}
-
-.lens-assembly:hover .lens-2 {
-  transform: translateZ(120px) scale(0.9);
-}
-
-.lens-assembly:hover .lens-3 {
-  transform: translateZ(190px) scale(0.8);
-}
-
-.lens-assembly:hover .lens-4 {
-  transform: translateZ(260px) scale(0.7);
-}
-
-.lens-assembly:hover .lens-5 {
-  transform: translateZ(330px) scale(0.6);
-}
-
-/* Products List (Right Side) */
 .products-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
   justify-items: center;
+  max-width: 1040px;
+  margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .products-list {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .products-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .product-card {
   width: 100%;
-  max-width: 200px;
+  max-width: 270px;
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(226, 27, 45, 0.18);
   border-radius: 50%;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 
-    inset 0 0 20px rgba(79, 70, 229, 0.1),
-    0 10px 20px rgba(0, 0, 0, 0.05);
-  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 28px rgba(17, 24, 32, 0.08);
   position: relative;
   overflow: hidden;
 }
 
-/* Simulated lens reflection on hover */
 .product-card::before {
   content: '';
   position: absolute;
@@ -214,7 +86,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(226, 27, 45, 0.12) 0%, transparent 60%);
   opacity: 0;
   transform: scale(0.5);
   transition: all 0.4s ease;
@@ -223,12 +95,9 @@
 }
 
 .product-card:hover {
-  transform: translateY(-5px) scale(1.05);
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(79, 70, 229, 0.5);
-  box-shadow: 
-    inset 0 0 30px rgba(79, 70, 229, 0.2),
-    0 15px 30px rgba(79, 70, 229, 0.2);
+  transform: translateY(-4px);
+  border-color: rgba(226, 27, 45, 0.48);
+  box-shadow: 0 15px 32px rgba(17, 24, 32, 0.12);
 }
 
 .product-card:hover::before {
@@ -237,51 +106,53 @@
 }
 
 .product-icon {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  background: transparent;
+  background: rgba(226, 27, 45, 0.09);
   border-radius: 50%;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
+  color: var(--accent-dark);
+  margin-bottom: 0.45rem;
   z-index: 1;
   position: relative;
+  flex-shrink: 0;
 }
 
 .product-info {
   z-index: 1;
   position: relative;
+  width: 100%;
 }
 
 .product-info h3 {
-  font-size: 0.875rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--ink);
-  margin: 0 0 0.25rem 0;
-  line-height: 1.2;
+  margin: 0 0 0.35rem;
+  line-height: 1.25;
 }
 
 .product-info p {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: var(--ink-70);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.38;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .product-card-image {
-  width: 72px;
-  height: 42px;
+  width: 94px;
+  height: 56px;
   object-fit: cover;
-  border-radius: 0.35rem;
-  margin-bottom: 0.4rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.55rem;
   position: relative;
   z-index: 1;
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(226, 27, 45, 0.3);
+  flex-shrink: 0;
 }
