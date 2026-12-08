@@ -250,6 +250,17 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header-content {
+    padding: 0 1.5rem;
+  }
+
+  .header-nav {
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+}
+
 .header-nav a {
   transition: opacity 0.2s;
 }

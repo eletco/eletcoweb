@@ -33,6 +33,7 @@ export function WireframeHeader() {
         <nav className={`header-nav ${isOpen ? "open" : ""}`}>
           <a href="#hero" onClick={() => setIsOpen(false)}>Home</a>
           <a href="#about" onClick={() => setIsOpen(false)}>About us</a>
+          <a href="/eletco-company-profile.pdf" onClick={() => setIsOpen(false)}>Profile</a>
           <a href="#products" onClick={() => setIsOpen(false)}>Products</a>
           <a href="#services" onClick={() => setIsOpen(false)}>Services</a>
           <a href="#why-us" onClick={() => setIsOpen(false)}>Why ELETCO</a>
